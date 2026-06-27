@@ -1,0 +1,43 @@
+body{
+    background-color: lightgoldenrodyellow;
+    display: flex;
+    justify-content: center;  
+    align-items: center;      
+    height: 100vh;            
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    height: 20px;
+    width: 200px;
+}
+
+button {
+    width: 200px;
+    height: 30px;
+    font-weight: bold;
+    color: white;
+    background-color: rgb(131, 131, 131);
+    border: none;
+    border-radius: 5px;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.loginForm {
+    width: 500px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}

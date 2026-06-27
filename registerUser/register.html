@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register New User</title>
+    <link rel="stylesheet" href="registerUser.css" />
+  </head>
+  <body>
+    <div class="registerForm">
+      <h2>Register New User</h2>
+      <form>
+        <input type="text" name="customerNumber" placeholder="Customer Number" required />
+        <input type="text" name="username" placeholder="Username" required />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+        <input
+          type="password"
+          name="confirmPassword"
+          placeholder="Confirm Password"
+          required
+        />
+        <input type="email" name="email" placeholder="Email" required />
+        <select name="role" id="role">
+          <option value="USER">USER</option>
+          <option value="USER">ADMIN</option>
+        </select>
+      </form>
+      <div class="buttons">
+        <button id="register" type="button">Register</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <div class="login-text">
+        Already have an account?
+        <a href="../login/login.html">Login</a>
+      </div>
+    </div>
+    <script type="module" src="registerUser.js"></script>
+  </body>
+</html>
