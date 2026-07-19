@@ -28,7 +28,7 @@ function showCreateForm() {
                <label>Account Number:</label>
                <input type="text" name="accountNumber">
             </div>
-            <div class="buttons">
+            <div class="buttonsAdded">
                <button type="button">Create</button>
                <button type="button">Reset</button>
             </div>
@@ -69,7 +69,7 @@ function showDepositForm() {
                <label>Account Number:</label>
                <input type="text" name="senderAccountNumber" required />
             </div>
-            <div class="buttons">
+            <div class="buttonsAdded">
                <button type="button">Deposit</button>
                <button type="button">Reset</button>
             </div>
@@ -112,7 +112,7 @@ function showWithdrawForm() {
                <label>Account Number:</label>
                <input type="text" name="senderAccountNumber" required />
             </div>
-            <div class="buttons">
+            <div class="buttonsAdded">
                <button type="button">Withdraw</button>
                <button type="button">Reset</button>
             </div>
@@ -162,7 +162,7 @@ function showSendMoneyForm() {
                <input type="text" name="receiverAccountNumber" required />
 
             </div>
-            <div class="buttons">
+            <div class="buttonsAdded">
                <button type="button">Send</button>
                <button type="button">Reset</button>
             </div>
@@ -215,3 +215,24 @@ async function sendCallToBackend(backendUrl, jsonObject, hasQueryParams, hasRequ
         alert("Error occurred while sending the request: " + error.message);
     }
 }
+
+
+
+//TIMER JAVASCRIPT
+let timeLeft = 5 * 60; // 5 minutes in seconds
+
+const timer = document.getElementById("timer");
+
+const interval = setInterval(() => {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    timer.textContent =
+        `🕒 Session Timer: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    if (timeLeft === 0) {
+        window.location.href = "../login/login.html";
+    }
+
+    timeLeft--;
+}, 1000);
