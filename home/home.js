@@ -8,6 +8,13 @@ document.getElementById("depositBtn").addEventListener("click", showDepositForm)
 document.getElementById("withdrawBtn").addEventListener("click", showWithdrawForm);
 document.getElementById("sendBtn").addEventListener("click", showSendMoneyForm);
 document.getElementById("getUserAccounts").addEventListener("click", getUserAccounts);
+document.getElementById("logout").addEventListener("click", () =>{
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    localStorage.removeItem("password");
+
+    window.location.href = "../login/login.html";
+});
 
 
 function showCreateForm() {
@@ -140,16 +147,20 @@ function showSendMoneyForm() {
         <form>
             <div class="labels">
                <label>Amount:</label>
-               <input type="number">
+               <input type="number" name="amount" required />
 
-               <label>Recipient:</label>
-               <input type="text">
+               <label>Sender CRS:</label>
+               <input type="text" name="senderCustomerNumber" required />
+               
+               <label>Sender's Account Number:</label>
+               <input type="text" name="senderAccountNumber" required />
+
+               <label>Recipient CRS:</label>
+               <input type="text" name="receiverCustomerNumber" required />
 
                <label>Recipient's Account Number:</label>
-               <input type="text">
+               <input type="text" name="receiverAccountNumber" required />
 
-               <label>Sender's Account Number:</label>
-               <input type="text">
             </div>
             <div class="buttons">
                <button type="button">Send</button>
@@ -157,6 +168,27 @@ function showSendMoneyForm() {
             </div>
         </form>
     `;
+
+    const form = content.querySelector("form");
+    const button = form.querySelector(".buttons button");
+
+    button.addEventListener("click", async () => {
+        const form = content.querySelector("form");
+        let backendUrl = "http://localhost:8080/transaction";
+        console.log(button.textContent, ": ", backendUrl);
+
+        let formData = new FormData(form);
+        let jsonObject = Object.fromEntries(formData.entries());
+        Object.assign(jsonObject, {
+            type: "SENDMONEY",
+        });
+        const response = await sendCallToBackend(backendUrl, jsonObject, false, true, "POST", true);
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data.response);
+            showModalToShowTheResponse(data.response);
+        }
+    });
 }
 
 function getUserAccounts() {

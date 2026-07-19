@@ -86,5 +86,9 @@ function showModal(content) {
     dialog.appendChild(closeBtn);
     modal.appendChild(dialog);
     document.body.appendChild(modal);
+
+    setTimeout(() => {
+        document.body.removeChild(modal);
+    }, 3000);
 }
 
