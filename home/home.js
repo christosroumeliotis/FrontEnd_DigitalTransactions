@@ -1,3 +1,6 @@
+import { callBackendWithCreds } from "../utils.js";
+import { showModalToShowTheResponse } from "../utils.js";
+
 const content = document.querySelector("main");
 
 document.getElementById("createBtn").addEventListener("click", showCreateForm);
@@ -13,7 +16,7 @@ function showCreateForm() {
         <form>
             <div class="labels">
                <label>Customer Number CRS:</label>
-               <input type="text" name="customerNumberCrs">
+               <input type="text" name="customerNumber">
 
                <label>Account Number:</label>
                <input type="text" name="accountNumber">
@@ -28,10 +31,16 @@ function showCreateForm() {
     const form = content.querySelector("form");
     const button = form.querySelector(".buttons button");
 
-    button.addEventListener("click", () => {
-        const backendUrl = "http://localhost:8080/account/create";
+    button.addEventListener("click", async () => {
+        const form = content.querySelector("form");
+        let backendUrl = "http://localhost:8080/account/user";
         console.log(button.textContent, ": ", backendUrl);
-        callBackend(backendUrl, form);
+        const response = await sendCallToBackend(backendUrl, form, true, false, "POST", true);
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data.response);
+            showModalToShowTheResponse(data.response);
+        }
     });
 }
 
@@ -104,11 +113,23 @@ function getUserAccounts() {
     `;
 }
 
-async function callBackend(backendUrl, form) {
-    let formData = new FormData(form);
-    let jsonObject = Object.fromEntries(formData.entries());
-    let jsonRequest = JSON.stringify(jsonObject);
-    console.log("jsonRequest:", jsonRequest);
-    const response = await callBackend(backendUrl, jsonRequest);
-    return response;
+async function sendCallToBackend(backendUrl, form, hasQueryParams, hasRequestBody, typeOfCall, hasAuthentication) {
+    try {
+        let formData = new FormData(form);
+        let jsonObject = Object.fromEntries(formData.entries());
+        let params = "";
+        let jsonRequest = null;
+        if (hasQueryParams) {
+            params = new URLSearchParams(jsonObject);
+            console.log("query params:", params.toString());
+        }
+        if (hasRequestBody) {
+            jsonRequest = JSON.stringify(jsonObject);
+            console.log("jsonRequest:", jsonRequest);
+        }
+        const response = await callBackendWithCreds(backendUrl + `?${params.toString()}`, jsonRequest, typeOfCall, hasAuthentication);
+        return response;
+    } catch (error) {
+        alert("Error occurred while sending the request: " + error.message);
+    }
 }

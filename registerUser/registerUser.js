@@ -1,4 +1,4 @@
-import { callBackend } from "../utils.js";
+import { callBackendWithCreds } from "../utils.js";
 
 document.getElementById("register").addEventListener("click", createUser);
 document.getElementById("reset").addEventListener("click", clearForm);
@@ -15,7 +15,7 @@ function validatePswd(password, confirmPassword) {
     }
 }
 
-function createUser() {
+async function createUser() {
     let form = document.querySelector("form");
     if (!form.checkValidity()) {
         form.reportValidity();
@@ -29,9 +29,16 @@ function createUser() {
     delete jsonObject.confirmPassword;
     let jsonRequest = JSON.stringify(jsonObject);
 
-    const response = callBackend("http://localhost:8080/register", jsonRequest).then(data => {
-        console.log("Successful Registration: ", data);
-        window.location.href = "../login/login.html";
-    });
+    try {
+        const response = await callBackendWithCreds("http://localhost:8080/register", jsonRequest, "POST", false)
+        if (response.ok) {
+            console.log("Successful Registration");
+            window.location.href = "../login/login.html";
+        }
+
+    } catch (error) {
+        console.error("Error during registration:", error);
+        alert("Error during registration: " + error.message);
+    }
 
 }
