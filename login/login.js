@@ -16,6 +16,8 @@ async function login() {
             const data = await response.text();
             console.log("Login returned JWT: ", data);
             localStorage.setItem("token", data);
+            localStorage.setItem("username", jsonObject.username);
+            localStorage.setItem("password", jsonObject.password);
             window.location.href = "../home/home.html";
         } else {
             console.error("Login failed with status", response.status);

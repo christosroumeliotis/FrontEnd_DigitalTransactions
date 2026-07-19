@@ -35,7 +35,11 @@ function showCreateForm() {
         const form = content.querySelector("form");
         let backendUrl = "http://localhost:8080/account/user";
         console.log(button.textContent, ": ", backendUrl);
-        const response = await sendCallToBackend(backendUrl, form, true, false, "POST", true);
+
+        let formData = new FormData(form);
+        let jsonObject = Object.fromEntries(formData.entries());
+        const response = await sendCallToBackend(backendUrl, jsonObject, true, false, "POST", true);
+
         if (response.ok) {
             const data = await response.json();
             console.log(data.response);
@@ -52,8 +56,11 @@ function showDepositForm() {
                <label>Amount:</label>
                <input type="number" name="amount" required />
 
+               <label>Customer CRS:</label>
+               <input type="text" name="senderCustomerNumber" required />
+
                <label>Account Number:</label>
-               <input type="text" name="accountNumber" required />
+               <input type="text" name="senderAccountNumber" required />
             </div>
             <div class="buttons">
                <button type="button">Deposit</button>
@@ -61,6 +68,27 @@ function showDepositForm() {
             </div>
         </form>
     `;
+
+    const form = content.querySelector("form");
+    const button = form.querySelector(".buttons button");
+
+    button.addEventListener("click", async () => {
+        const form = content.querySelector("form");
+        let backendUrl = "http://localhost:8080/transaction";
+        console.log(button.textContent, ": ", backendUrl);
+
+        let formData = new FormData(form);
+        let jsonObject = Object.fromEntries(formData.entries());
+        Object.assign(jsonObject, {
+            type: "DEPOSIT",
+        });
+        const response = await sendCallToBackend(backendUrl, jsonObject, false, true, "POST", true);
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data.response);
+            showModalToShowTheResponse(data.response);
+        }
+    });
 }
 
 function showWithdrawForm() {
@@ -69,10 +97,13 @@ function showWithdrawForm() {
         <form>
             <div class="labels">
                <label>Amount:</label>
-               <input type="number">
+               <input type="number" name="amount" required />
+
+               <label>Customer CRS:</label>
+               <input type="text" name="senderCustomerNumber" required />
 
                <label>Account Number:</label>
-               <input type="text">
+               <input type="text" name="senderAccountNumber" required />
             </div>
             <div class="buttons">
                <button type="button">Withdraw</button>
@@ -80,6 +111,27 @@ function showWithdrawForm() {
             </div>
         </form>
     `;
+
+    const form = content.querySelector("form");
+    const button = form.querySelector(".buttons button");
+
+    button.addEventListener("click", async () => {
+        const form = content.querySelector("form");
+        let backendUrl = "http://localhost:8080/transaction";
+        console.log(button.textContent, ": ", backendUrl);
+
+        let formData = new FormData(form);
+        let jsonObject = Object.fromEntries(formData.entries());
+        Object.assign(jsonObject, {
+            type: "WITHDRAW",
+        });
+        const response = await sendCallToBackend(backendUrl, jsonObject, false, true, "POST", true);
+        if (response.ok) {
+            const data = await response.json();
+            console.log(data.response);
+            showModalToShowTheResponse(data.response);
+        }
+    });
 }
 
 function showSendMoneyForm() {
@@ -113,10 +165,8 @@ function getUserAccounts() {
     `;
 }
 
-async function sendCallToBackend(backendUrl, form, hasQueryParams, hasRequestBody, typeOfCall, hasAuthentication) {
+async function sendCallToBackend(backendUrl, jsonObject, hasQueryParams, hasRequestBody, typeOfCall, hasAuthentication) {
     try {
-        let formData = new FormData(form);
-        let jsonObject = Object.fromEntries(formData.entries());
         let params = "";
         let jsonRequest = null;
         if (hasQueryParams) {
